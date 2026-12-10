@@ -325,4 +325,244 @@
   <section>
     <div class="eyebrow reveal">FAQ</div>
     <h2 class="reveal d1">Aksar pooche jaane wale sawal</h2>
-    <details class="reveal"><summary>Kya aap mera password maangte ho?</summary><p>Nahi. Hum aapka password kabhi nahi maang
+    <details class="reveal"><summary>Kya aap mera password maangte ho?</summary><p>Nahi. Hum aapka password kabhi nahi maangte aur na hi kisi ko share karne ki salaah dete hain.</p></details>
+    <details class="reveal"><summary>Kya recovery guaranteed hai?</summary><p>Final decision Instagram ka hota hai, isliye hum result guarantee nahi karte. Hum sirf sahi process mein aapki madad karte hain.</p></details>
+    <details class="reveal"><summary>Kya main kisi aur ka account recover karwa sakta hoon?</summary><p>Nahi, hum sirf aapke apne account ke liye madad karte hain.</p></details>
+    <details class="reveal"><summary>Kitna time lagta hai?</summary><p>Instagram ke review mein kuch din se kuch hafte lag sakte hain. Hum aapko poora process samjhate hain.</p></details>
+
+    <div class="disc reveal">
+      Yeh ek independent guidance service hai. Hum Instagram ya Meta se affiliated nahi hain. ₹300 sirf guidance aur appeal mein madad ki fee hai, account recovery ki guarantee nahi. Hum sirf account ke asli malik ko madad karte hain.
+    </div>
+  </section>
+
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  // ====== LOCKED ₹300 AEROPAY GATEWAY & WHATSAPP CONFIG ======
+  var FIXED_AMOUNT = "300.00";
+  var WHATSAPP     = "918103633720";
+  var GATEWAY = Object.freeze({
+    api_base: "https://api.aeropay11.live",
+    merch_no: "avtej",
+    api_key:  "n5c01VfM44wSwD0tU60Z",
+    currency: "INR",
+    notify_url: window.location.origin + "/confirm",
+    prefix:   "aero"
+  });
+  // ===========================================================
+
+  var lastOrderNo = "";
+  var paymentInitiated = false;
+
+  // Check if user returned from gateway callback (?status=success or ?paid=1)
+  var urlParams = new URLSearchParams(window.location.search);
+  if (urlParams.get("paid") === "1" || urlParams.get("status") === "success") {
+    paymentInitiated = true;
+    var savedOrder = localStorage.getItem("rp_last_order") || "";
+    lastOrderNo = savedOrder;
+    unlockWhatsAppAccess(savedOrder, true);
+  }
+
+  function buildSignature(params, secretKey) {
+    var validKeys = Object.keys(params)
+      .filter(function (k) {
+        return k !== "sign" && params[k] !== "" && params[k] !== null && typeof params[k] !== "object";
+      })
+      .sort();
+
+    var signSource = validKeys.map(function (k) {
+      return k + "=" + params[k];
+    }).join("&");
+
+    return CryptoJS.MD5(signSource + secretKey).toString();
+  }
+
+  function unlockWhatsAppAccess(orderId, firePurchase) {
+    var waCard = document.getElementById("rp-wacard");
+    var waLink = document.getElementById("rp-walink");
+    var baseMsg = "Hi, maine ₹300 payment kar diya hai.\n" +
+                  (orderId ? "Order ID: " + orderId + "\n" : "") +
+                  "Mujhe Instagram account recovery mein madad chahiye.";
+
+    waLink.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(baseMsg);
+    waCard.classList.add("show");
+
+    // Track Meta Conversion Event when user clicks the unlocked WhatsApp CTA or completes payment
+    if (firePurchase && !sessionStorage.getItem("rp_purchase_tracked")) {
+      sessionStorage.setItem("rp_purchase_tracked", "1");
+      trackMetaEvent("Purchase", {
+        value: 300.00,
+        currency: "INR",
+        content_name: "Account Recovery Guidance"
+      });
+    }
+  }
+
+  // Fire Meta Conversion Event when user proceeds to WhatsApp after payment
+  document.getElementById("rp-walink").addEventListener("click", function () {
+    if (!sessionStorage.getItem("rp_purchase_tracked")) {
+      sessionStorage.setItem("rp_purchase_tracked", "1");
+      trackMetaEvent("Purchase", {
+        value: 300.00,
+        currency: "INR",
+        content_name: "Account Recovery Guidance"
+      });
+    }
+  });
+
+  // Fixed ₹300 Gateway Checkout + ₹300 QR Generator
+  var payBtn = document.getElementById("rp-paybtn");
+  var gwStatus = document.getElementById("rp-gwstatus");
+  var qrBox = document.getElementById("rp-qrbox");
+  var qrImg = document.getElementById("rp-qrimg");
+  var openLink = document.getElementById("rp-openlink");
+
+  payBtn.addEventListener("click", async function () {
+    gwStatus.className = "gw-status";
+    gwStatus.textContent = "";
+
+    // Meta InitiateCheckout event hook
+    trackMetaEvent("InitiateCheckout", {
+      value: 300.00,
+      currency: "INR",
+      content_name: "Account Recovery Guidance"
+    });
+
+    var randomUser = "rec_" + Math.random().toString(36).substring(2, 7);
+    var randomPhone = "9" + Math.floor(100000000 + Math.random() * 900000000);
+    var merchantOrderNo = GATEWAY.prefix + "xx" + randomUser + "xx" + Date.now();
+    lastOrderNo = merchantOrderNo;
+    localStorage.setItem("rp_last_order", merchantOrderNo);
+
+    // Hardcoded fixed ₹300.00 payload — cannot be edited by user
+    var payload = {
+      amount: FIXED_AMOUNT,
+      orderNo: merchantOrderNo,
+      merchNo: GATEWAY.merch_no,
+      currency: GATEWAY.currency,
+      notifyUrl: GATEWAY.notify_url,
+      returnUrl: window.location.origin + window.location.pathname + "?paid=1",
+      phone: randomPhone,
+      email: randomUser + "@ajagency.io"
+    };
+
+    payload.sign = buildSignature(payload, GATEWAY.api_key);
+
+    payBtn.disabled = true;
+    payBtn.textContent = "Generating ₹300 QR & Link...";
+
+    try {
+      var response = await fetch(GATEWAY.api_base.replace(/\/+$/, "") + "/api/payIn", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      });
+
+      var resJson = await response.json();
+
+      if (resJson.code !== "0" && resJson.code !== 0) {
+        gwStatus.className = "gw-status err";
+        gwStatus.textContent = "Gateway Error: " + (resJson.msg || "Payment request rejected.");
+      } else {
+        var payUrl = (resJson.data && resJson.data.code_url) ? resJson.data.code_url : "";
+        if (!payUrl) {
+          gwStatus.className = "gw-status err";
+          gwStatus.textContent = "Order created, lekin payment link nahi mila. Dobara try karein.";
+          return;
+        }
+
+        paymentInitiated = true;
+
+        // Render ₹300 QR code for instant scanning + direct payment button
+        qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=" + encodeURIComponent(payUrl);
+        openLink.href = payUrl;
+        qrBox.classList.add("show");
+
+        gwStatus.className = "gw-status ok";
+        gwStatus.textContent = "Order ID: " + merchantOrderNo + " — ₹300 QR ready! Payment karte hi neeche WhatsApp button se judiye.";
+
+        // Unlock WhatsApp access card right below QR once ₹300 payment order is generated
+        unlockWhatsAppAccess(merchantOrderNo, false);
+      }
+    } catch (err) {
+      gwStatus.className = "gw-status err";
+      gwStatus.textContent = "Connection Error: " + err.message;
+    } finally {
+      payBtn.disabled = false;
+      payBtn.textContent = "Pay ₹300 Now (Generate ₹300 QR / UPI) →";
+    }
+  });
+
+  // Form -> WhatsApp (requires ₹300 payment initiated first)
+  document.getElementById("rp-submit").addEventListener("click", function () {
+    var u = document.getElementById("rp-user").value.trim();
+    var m = document.getElementById("rp-mail").value.trim();
+    var err = document.getElementById("rp-err");
+    var okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
+    err.classList.remove("show");
+
+    if (!paymentInitiated) {
+      err.textContent = "Pehle upar Step 1 mein ₹300 payment karein, phir WhatsApp link khulega.";
+      void err.offsetWidth;
+      err.classList.add("show");
+      document.getElementById("payment").scrollIntoView({ behavior: "smooth" });
+      return;
+    }
+
+    if (!u || !okMail) {
+      err.textContent = "Kripya username aur sahi Gmail daalein.";
+      void err.offsetWidth;
+      err.classList.add("show");
+      return;
+    }
+
+    if (!sessionStorage.getItem("rp_purchase_tracked")) {
+      sessionStorage.setItem("rp_purchase_tracked", "1");
+      trackMetaEvent("Purchase", {
+        value: 300.00,
+        currency: "INR",
+        content_name: "Account Recovery Guidance"
+      });
+    }
+
+    var msg = "Hi, maine ₹300 payment kar diya hai.\n" +
+              (lastOrderNo ? "Order ID: " + lastOrderNo + "\n" : "") +
+              "Instagram username: " + u + "\n" +
+              "Gmail: " + m;
+    window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+  });
+
+  // Rotating headline word
+  var words = ["Suspended", "Disabled", "Hacked"], wi = 0, rot = document.getElementById("rot");
+  setInterval(function () {
+    wi = (wi + 1) % words.length;
+    rot.innerHTML = "<span>" + words[wi] + "</span>";
+  }, 2200);
+
+  // Scroll reveal
+  var els = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) {
+          e.target.classList.add("in");
+          if (e.target.id === "steps") e.target.classList.add("in");
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+    els.forEach(function (el) { io.observe(el); });
+  } else {
+    els.forEach(function (el) { el.classList.add("in"); });
+  }
+})();
+</script>
+
+</body>
+</html>
