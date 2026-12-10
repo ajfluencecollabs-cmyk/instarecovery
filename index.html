@@ -12,9 +12,9 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
 <noscript><style>.reveal{opacity:1!important;transform:none!important}</style></noscript>
 
-<!-- Meta Pixel Code (Ready for Future Pixel ID) -->
+<!-- Meta Pixel Code (Paste Pixel ID when ready) -->
 <script>
-  var META_PIXEL_ID = ""; // Paste your Meta Pixel ID here when ready (e.g., "1200998299287144")
+  var META_PIXEL_ID = ""; // e.g., "1200998299287144"
 
   !function(f,b,e,v,n,t,s)
   {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -48,7 +48,6 @@
   body{font-family:'Sora',system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden;-webkit-font-smoothing:antialiased}
   a{color:inherit}
 
-  /* ===== Aurora background ===== */
   .aurora{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
   .aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.5;animation:drift 18s ease-in-out infinite alternate}
   .aurora i:nth-child(1){width:46vmax;height:46vmax;background:var(--g1);top:-14vmax;left:-12vmax;opacity:.32}
@@ -61,12 +60,10 @@
 
   .wrap{max-width:820px;margin:0 auto;padding:0 18px}
 
-  /* ===== Scroll reveal ===== */
   .reveal{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
   .reveal.in{opacity:1;transform:none}
   .d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
 
-  /* ===== Hero ===== */
   .hero{text-align:center;padding:56px 0 40px}
   .logo-box{position:relative;width:112px;height:112px;margin:0 auto 22px;animation:floaty 5s ease-in-out infinite}
   .logo-box::before{content:"";position:absolute;inset:-10px;border-radius:50%;
@@ -103,14 +100,13 @@
   @keyframes pulse{0%,100%{box-shadow:0 10px 30px -8px rgba(34,197,94,.7),0 0 0 0 rgba(34,197,94,.5)}50%{box-shadow:0 10px 30px -8px rgba(34,197,94,.7),0 0 0 14px rgba(34,197,94,0)}}
   .btn.block{display:flex;width:100%;max-width:440px;margin:14px auto}
   .btn.wa-btn{background:linear-gradient(135deg,#25d366,#128c7e);color:#fff !important;box-shadow:0 10px 30px -8px rgba(37,211,102,.65)}
-  .btn.dark{background:rgba(255,255,255,.08);color:var(--text) !important;border:1px solid var(--line);box-shadow:none}
-  .btn.dark::after{display:none}
+  .btn.verify-btn{background:rgba(59,130,246,.2);color:#93c5fd !important;border:1px solid rgba(59,130,246,.45);box-shadow:none}
+  .btn.verify-btn::after{display:none}
 
   .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:28px}
   .chip{font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:8px 14px;border-radius:999px;backdrop-filter:blur(8px)}
   .chip b{color:var(--text)}
 
-  /* ===== Sections ===== */
   section{padding:44px 0}
   .eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--g1);font-weight:700;margin-bottom:8px}
   h2{font-size:clamp(24px,5.4vw,34px);font-weight:800;line-height:1.2;letter-spacing:-.01em;margin-bottom:22px}
@@ -130,7 +126,6 @@
   .list li{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px}
   .list li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;background:rgba(34,197,94,.18);color:var(--g1);display:grid;place-items:center;font-weight:800;font-size:13px}
 
-  /* timeline */
   .steps{position:relative;display:grid;gap:18px;padding-left:6px}
   .steps::before{content:"";position:absolute;left:25px;top:12px;bottom:12px;width:2px;background:linear-gradient(var(--g1),var(--g3));opacity:.5;transform-origin:top;transform:scaleY(0);transition:transform 1.4s ease .2s}
   .steps.in::before{transform:scaleY(1)}
@@ -139,7 +134,6 @@
   .step div b{display:block;font-size:17px}
   .step div span{font-size:14px;color:var(--muted)}
 
-  /* payment */
   .pay{position:relative;border-radius:24px;padding:2px;background:conic-gradient(from var(--a,0deg),var(--g1),var(--g3),var(--g2),var(--g1));animation:rot 5s linear infinite}
   @property --a{syntax:'<angle>';inherits:false;initial-value:0deg}
   @keyframes rot{to{--a:360deg}}
@@ -147,22 +141,22 @@
   .tag{font-size:13px;color:var(--muted)}
   .amt{font-size:64px;font-weight:800;line-height:1.1;margin:4px 0 6px}
   .fixed-badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:#b7f7cd;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.32);padding:5px 12px;border-radius:999px;margin-bottom:14px}
-  .qr-box{display:none;max-width:260px;margin:16px auto;background:#fff;border-radius:18px;padding:14px;box-shadow:0 12px 34px rgba(0,0,0,.55);color:#0f172a}
+  .qr-box{display:none;max-width:290px;margin:16px auto;background:#fff;border-radius:18px;padding:16px;box-shadow:0 12px 34px rgba(0,0,0,.55);color:#0f172a}
   .qr-box.show{display:block;animation:fade .4s}
   .qr-box img{width:220px;height:220px;max-width:100%;display:block;margin:0 auto;border-radius:10px}
   .qr-cap{font-size:12px;font-weight:700;color:#0f172a;margin-top:8px}
   .hint{display:inline-block;margin-top:10px;font-size:13px;color:#fde68a;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.3);padding:8px 14px;border-radius:10px}
   .gw-status{max-width:440px;margin:14px auto 0;padding:12px 14px;border-radius:12px;font-size:13px;display:none}
   .gw-status.err{display:block;background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
-  .gw-status.ok{display:block;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.35);color:#b7f7cd;word-break:break-all}
+  .gw-status.ok{display:block;background:rgba(59,130,246,.14);border:1px solid rgba(59,130,246,.35);color:#bfdbfe}
 
-  /* Unlocked WhatsApp Card */
-  .wa-unlock-card{display:none;max-width:440px;margin:18px auto 6px;background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.45);border-radius:18px;padding:18px 16px;text-align:center}
+  /* Locked vs Unlocked WhatsApp Box */
+  .wa-locked-box{max-width:440px;margin:18px auto 6px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,255,255,.2);border-radius:16px;padding:14px;font-size:13px;color:var(--muted)}
+  .wa-unlock-card{display:none;max-width:440px;margin:18px auto 6px;background:rgba(34,197,94,.14);border:1px solid rgba(34,197,94,.5);border-radius:18px;padding:20px 16px;text-align:center}
   .wa-unlock-card.show{display:block;animation:fade .45s}
-  .wa-unlock-title{font-size:16px;font-weight:800;color:#86efac;margin-bottom:4px}
+  .wa-unlock-title{font-size:17px;font-weight:800;color:#86efac;margin-bottom:4px}
   .wa-unlock-sub{font-size:13px;color:var(--text);margin-bottom:12px}
 
-  /* form */
   .form{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px 18px;backdrop-filter:blur(12px)}
   .form label{display:block;font-size:14px;font-weight:600;margin:14px 0 6px}
   .form label:first-child{margin-top:0}
@@ -170,11 +164,10 @@
   .form input::placeholder{color:#64748b}
   .form input:focus{border-color:var(--g1);box-shadow:0 0 0 4px rgba(34,197,94,.18)}
   .warn{margin:16px 0 4px;font-size:13px;color:#fde68a;background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.3);border-radius:12px;padding:12px 14px}
-  .err{display:none;text-align:center;color:#fca5a5;font-size:14px;margin-top:6px}
+  .err{display:none;text-align:center;color:#fca5a5;font-size:14px;margin-top:8px}
   .err.show{display:block;animation:shake .4s}
   @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 
-  /* faq */
   details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;transition:border-color .3s}
   details[open]{border-color:rgba(34,197,94,.5)}
   summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:600;font-size:15px;display:flex;justify-content:space-between;gap:12px}
@@ -260,13 +253,13 @@
     <div class="eyebrow reveal">Process</div>
     <h2 class="reveal d1">3 simple steps</h2>
     <div class="steps reveal" id="steps">
-      <div class="step"><div class="num">1</div><div><b>₹300 payment karein</b><span>Secure gateway se ₹300 QR scan ya UPI payment karein.</span></div></div>
-      <div class="step"><div class="num">2</div><div><b>WhatsApp link unlock hoga</b><span>Payment complete hote hi aapka direct WhatsApp support link khul jayega.</span></div></div>
+      <div class="step"><div class="num">1</div><div><b>₹300 payment karein</b><span>Secure gateway se ₹300 QR scan ya UPI payment complete karein.</span></div></div>
+      <div class="step"><div class="num">2</div><div><b>Automatic payment verify hoga</b><span>Payment confirm hote hi WhatsApp link unlock ho jayega.</span></div></div>
       <div class="step"><div class="num">3</div><div><b>WhatsApp par guide shuru</b><span>Hum step-by-step appeal mein madad karte hain.</span></div></div>
     </div>
   </section>
 
-  <!-- PAYMENT (FIXED ₹300 AEROPAY GATEWAY + QR + WHATSAPP UNLOCK) -->
+  <!-- PAYMENT (FIXED ₹300 AEROPAY GATEWAY + REAL SERVER VERIFICATION) -->
   <section id="payment">
     <div class="eyebrow reveal">Step 1</div>
     <h2 class="reveal d1">₹300 Payment karein</h2>
@@ -285,20 +278,28 @@
           <img id="rp-qrimg" alt="₹300 Payment QR Code" width="220" height="220" src="">
           <div class="qr-cap">Scan ₹300 QR via PhonePe / GPay / Paytm</div>
           <a class="btn block" id="rp-openlink" href="#" target="_blank" rel="noopener" style="margin-top:10px;padding:13px 16px;font-size:15px">Open ₹300 Payment Page</a>
+          <button type="button" class="btn verify-btn block" id="rp-verifybtn" style="margin-top:8px;padding:13px 16px;font-size:14px">
+            I Have Paid ₹300 · Verify Now
+          </button>
         </div>
 
         <div class="gw-status" id="rp-gwstatus"></div>
 
-        <!-- Unlocked WhatsApp Link Card (Appears after Payment Order / Confirmation) -->
+        <!-- Locked Placeholder (Shown until server confirms paid === true) -->
+        <div class="wa-locked-box" id="rp-walocked">
+          🔒 <b>WhatsApp Support Locked:</b> ₹300 payment confirm hone ke baad hi direct WhatsApp button yahan khulega.
+        </div>
+
+        <!-- Unlocked WhatsApp Card (ONLY shown after AeroPay confirms payment) -->
         <div class="wa-unlock-card" id="rp-wacard">
-          <div class="wa-unlock-title">✅ Payment Step Initiated — WhatsApp Unlocked!</div>
-          <div class="wa-unlock-sub">Payment complete karne ke baad neeche button dabakar seedha WhatsApp par judiye:</div>
-          <a class="btn wa-btn block" id="rp-walink" href="https://wa.me/918103633720?text=Hi%2C%20maine%20%E2%82%B9300%20payment%20kar%20diya%20hai.%20Mujhe%20Instagram%20account%20recovery%20mein%20madad%20chahiye." target="_blank" rel="noopener">
+          <div class="wa-unlock-title">✅ ₹300 Payment Verified!</div>
+          <div class="wa-unlock-sub">Aapka payment confirm ho gaya hai. Neeche button dabakar seedha WhatsApp par judiye:</div>
+          <a class="btn wa-btn block" id="rp-walink" href="#" target="_blank" rel="noopener">
             Chat on WhatsApp Now (+91 8103633720) →
           </a>
         </div>
 
-        <br><span class="hint">💡 Payment ke baad hi aapka WhatsApp support link unlock hota hai</span>
+        <br><span class="hint">💡 Payment complete hone ke 3–5 second baad automatic verify ho jata hai</span>
       </div>
     </div>
   </section>
@@ -317,7 +318,7 @@
       <div class="warn">⚠️ Yahan apna Instagram password kabhi mat daalein. Hum password nahi maangte.</div>
 
       <button type="button" class="btn block" id="rp-submit">Details ke Saath WhatsApp par Jaayein</button>
-      <div class="err" id="rp-err">Kripya username aur sahi Gmail daalein (ya pehle ₹300 payment complete karein).</div>
+      <div class="err" id="rp-err">Pehle ₹300 payment complete karein, phir WhatsApp link khulega.</div>
     </div>
   </section>
 
@@ -341,9 +342,7 @@
 (function () {
   "use strict";
 
-  // ====== LOCKED ₹300 AEROPAY GATEWAY & WHATSAPP CONFIG ======
   var FIXED_AMOUNT = "300.00";
-  var WHATSAPP     = "918103633720";
   var GATEWAY = Object.freeze({
     api_base: "https://api.aeropay11.live",
     merch_no: "avtej",
@@ -352,19 +351,11 @@
     notify_url: window.location.origin + "/confirm",
     prefix:   "aero"
   });
-  // ===========================================================
 
-  var lastOrderNo = "";
-  var paymentInitiated = false;
-
-  // Check if user returned from gateway callback (?status=success or ?paid=1)
-  var urlParams = new URLSearchParams(window.location.search);
-  if (urlParams.get("paid") === "1" || urlParams.get("status") === "success") {
-    paymentInitiated = true;
-    var savedOrder = localStorage.getItem("rp_last_order") || "";
-    lastOrderNo = savedOrder;
-    unlockWhatsAppAccess(savedOrder, true);
-  }
+  var currentOrderNo = localStorage.getItem("rp_last_order") || "";
+  var verifiedPaid = false;
+  var verifiedWhatsapp = "";
+  var pollInterval = null;
 
   function buildSignature(params, secretKey) {
     var validKeys = Object.keys(params)
@@ -380,19 +371,32 @@
     return CryptoJS.MD5(signSource + secretKey).toString();
   }
 
-  function unlockWhatsAppAccess(orderId, firePurchase) {
+  function revealVerifiedWhatsApp(waNumber, orderId) {
+    verifiedPaid = true;
+    verifiedWhatsapp = waNumber;
+    if (pollInterval) {
+      clearInterval(pollInterval);
+      pollInterval = null;
+    }
+
+    document.getElementById("rp-walocked").style.display = "none";
     var waCard = document.getElementById("rp-wacard");
     var waLink = document.getElementById("rp-walink");
+    var gwStatus = document.getElementById("rp-gwstatus");
+
     var baseMsg = "Hi, maine ₹300 payment kar diya hai.\n" +
-                  (orderId ? "Order ID: " + orderId + "\n" : "") +
+                  "Order ID: " + orderId + "\n" +
                   "Mujhe Instagram account recovery mein madad chahiye.";
 
-    waLink.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(baseMsg);
+    waLink.href = "https://wa.me/" + waNumber + "?text=" + encodeURIComponent(baseMsg);
     waCard.classList.add("show");
 
-    // Track Meta Conversion Event when user clicks the unlocked WhatsApp CTA or completes payment
-    if (firePurchase && !sessionStorage.getItem("rp_purchase_tracked")) {
-      sessionStorage.setItem("rp_purchase_tracked", "1");
+    gwStatus.className = "gw-status ok";
+    gwStatus.textContent = "✅ Payment Confirmed (Order: " + orderId + ")! Neeche WhatsApp button se judiye.";
+
+    // Fire Meta Purchase Conversion Event ONLY when payment is truly verified
+    if (!sessionStorage.getItem("rp_purchase_" + orderId)) {
+      sessionStorage.setItem("rp_purchase_" + orderId, "1");
       trackMetaEvent("Purchase", {
         value: 300.00,
         currency: "INR",
@@ -401,19 +405,58 @@
     }
   }
 
-  // Fire Meta Conversion Event when user proceeds to WhatsApp after payment
-  document.getElementById("rp-walink").addEventListener("click", function () {
-    if (!sessionStorage.getItem("rp_purchase_tracked")) {
-      sessionStorage.setItem("rp_purchase_tracked", "1");
-      trackMetaEvent("Purchase", {
-        value: 300.00,
-        currency: "INR",
-        content_name: "Account Recovery Guidance"
-      });
-    }
-  });
+  async function checkPaymentStatus(isManualClick) {
+    if (!currentOrderNo || verifiedPaid) return;
 
-  // Fixed ₹300 Gateway Checkout + ₹300 QR Generator
+    var gwStatus = document.getElementById("rp-gwstatus");
+    var verifyBtn = document.getElementById("rp-verifybtn");
+
+    if (isManualClick) {
+      verifyBtn.disabled = true;
+      verifyBtn.textContent = "Checking Payment Status...";
+    }
+
+    try {
+      var res = await fetch("/api/verify?orderNo=" + encodeURIComponent(currentOrderNo));
+      var data = await res.json();
+
+      if (data && data.paid === true && data.whatsapp) {
+        revealVerifiedWhatsApp(data.whatsapp, currentOrderNo);
+      } else if (isManualClick) {
+        gwStatus.className = "gw-status err";
+        gwStatus.textContent = data.msg || "Payment abhi pending hai. ₹300 payment complete karne ke baad 'Verify Now' dabayein.";
+      }
+    } catch (e) {
+      if (isManualClick) {
+        gwStatus.className = "gw-status err";
+        gwStatus.textContent = "Verification server error. Make sure api/verify.js is deployed on Vercel.";
+      }
+    } finally {
+      if (isManualClick) {
+        verifyBtn.disabled = false;
+        verifyBtn.textContent = "I Have Paid ₹300 · Verify Now";
+      }
+    }
+  }
+
+  function startAutoVerification() {
+    if (pollInterval) clearInterval(pollInterval);
+    var attempts = 0;
+    pollInterval = setInterval(function () {
+      attempts++;
+      if (verifiedPaid || attempts > 45) {
+        clearInterval(pollInterval);
+        return;
+      }
+      checkPaymentStatus(false);
+    }, 4000);
+  }
+
+  // If user returned from payment redirect, check status immediately
+  if (currentOrderNo) {
+    checkPaymentStatus(false);
+  }
+
   var payBtn = document.getElementById("rp-paybtn");
   var gwStatus = document.getElementById("rp-gwstatus");
   var qrBox = document.getElementById("rp-qrbox");
@@ -423,8 +466,8 @@
   payBtn.addEventListener("click", async function () {
     gwStatus.className = "gw-status";
     gwStatus.textContent = "";
+    verifiedPaid = false;
 
-    // Meta InitiateCheckout event hook
     trackMetaEvent("InitiateCheckout", {
       value: 300.00,
       currency: "INR",
@@ -434,10 +477,9 @@
     var randomUser = "rec_" + Math.random().toString(36).substring(2, 7);
     var randomPhone = "9" + Math.floor(100000000 + Math.random() * 900000000);
     var merchantOrderNo = GATEWAY.prefix + "xx" + randomUser + "xx" + Date.now();
-    lastOrderNo = merchantOrderNo;
+    currentOrderNo = merchantOrderNo;
     localStorage.setItem("rp_last_order", merchantOrderNo);
 
-    // Hardcoded fixed ₹300.00 payload — cannot be edited by user
     var payload = {
       amount: FIXED_AMOUNT,
       orderNo: merchantOrderNo,
@@ -477,18 +519,15 @@
           return;
         }
 
-        paymentInitiated = true;
-
-        // Render ₹300 QR code for instant scanning + direct payment button
         qrImg.src = "https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=" + encodeURIComponent(payUrl);
         openLink.href = payUrl;
         qrBox.classList.add("show");
 
         gwStatus.className = "gw-status ok";
-        gwStatus.textContent = "Order ID: " + merchantOrderNo + " — ₹300 QR ready! Payment karte hi neeche WhatsApp button se judiye.";
+        gwStatus.textContent = "⏳ Waiting for ₹300 payment (Order: " + merchantOrderNo + ")... Payment complete hote hi WhatsApp link unlock hoga.";
 
-        // Unlock WhatsApp access card right below QR once ₹300 payment order is generated
-        unlockWhatsAppAccess(merchantOrderNo, false);
+        // Start polling AeroPay via /api/verify — WhatsApp stays locked until paid === true
+        startAutoVerification();
       }
     } catch (err) {
       gwStatus.className = "gw-status err";
@@ -499,7 +538,11 @@
     }
   });
 
-  // Form -> WhatsApp (requires ₹300 payment initiated first)
+  document.getElementById("rp-verifybtn").addEventListener("click", function () {
+    checkPaymentStatus(true);
+  });
+
+  // Form -> WhatsApp (blocked until server verifies ₹300 payment)
   document.getElementById("rp-submit").addEventListener("click", function () {
     var u = document.getElementById("rp-user").value.trim();
     var m = document.getElementById("rp-mail").value.trim();
@@ -507,8 +550,8 @@
     var okMail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m);
     err.classList.remove("show");
 
-    if (!paymentInitiated) {
-      err.textContent = "Pehle upar Step 1 mein ₹300 payment karein, phir WhatsApp link khulega.";
+    if (!verifiedPaid || !verifiedWhatsapp) {
+      err.textContent = "⚠️ Pehle Step 1 mein ₹300 payment complete karein. Payment verify hone ke baad hi WhatsApp link khulega.";
       void err.offsetWidth;
       err.classList.add("show");
       document.getElementById("payment").scrollIntoView({ behavior: "smooth" });
@@ -522,20 +565,11 @@
       return;
     }
 
-    if (!sessionStorage.getItem("rp_purchase_tracked")) {
-      sessionStorage.setItem("rp_purchase_tracked", "1");
-      trackMetaEvent("Purchase", {
-        value: 300.00,
-        currency: "INR",
-        content_name: "Account Recovery Guidance"
-      });
-    }
-
     var msg = "Hi, maine ₹300 payment kar diya hai.\n" +
-              (lastOrderNo ? "Order ID: " + lastOrderNo + "\n" : "") +
+              "Order ID: " + currentOrderNo + "\n" +
               "Instagram username: " + u + "\n" +
               "Gmail: " + m;
-    window.location.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(msg);
+    window.location.href = "https://wa.me/" + verifiedWhatsapp + "?text=" + encodeURIComponent(msg);
   });
 
   // Rotating headline word
